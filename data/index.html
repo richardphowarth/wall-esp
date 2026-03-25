@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WALL-E Head Setup</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HEAD NODE</p>
+          <h1>Servo Setup</h1>
+        </div>
+        <div class="chip" id="connectionState">Connecting...</div>
+      </header>
+
+      <nav class="nav-tabs" aria-label="Sections">
+        <button class="nav-tab is-active" data-view="calibration">Calibration</button>
+        <button class="nav-tab" data-view="poses">Poses</button>
+        <button class="nav-tab" data-view="animations">Animations</button>
+        <button class="nav-tab" data-view="system">System</button>
+      </nav>
+
+      <main class="view-stack">
+        <section class="view is-active" data-view-panel="calibration">
+          <div class="layout-grid">
+            <aside class="card servo-list-card">
+              <div class="card-header">
+                <h2>Servos</h2>
+                <span id="servoCountLabel">0 servos</span>
+              </div>
+              <div id="servoList" class="servo-list"></div>
+            </aside>
+
+            <section class="card control-card">
+              <div class="card-header">
+                <div>
+                  <h2 id="selectedServoName">Select a servo</h2>
+                  <p id="selectedServoMeta">Channel --</p>
+                </div>
+                <div class="live-reading" id="currentUsLabel">--</div>
+              </div>
+
+              <label class="slider-wrap" for="pulseSlider">
+                <span>Pulse Width</span>
+                <input id="pulseSlider" type="range" min="700" max="2300" step="1" value="1500" disabled>
+              </label>
+
+              <div class="button-row">
+                <button id="setMinBtn" disabled>Set Min</button>
+                <button id="setCenterBtn" disabled>Set Center</button>
+                <button id="setMaxBtn" disabled>Set Max</button>
+              </div>
+
+              <div class="toggle-row">
+                <label class="toggle-pill">
+                  <input id="invertToggle" type="checkbox" disabled>
+                  <span>Invert Direction</span>
+                </label>
+              </div>
+
+              <div class="button-row">
+                <button id="centerServoBtn" disabled>Center Servo</button>
+                <button id="centerAllBtn">Center All</button>
+              </div>
+
+              <div class="button-row">
+                <button id="saveBtn" disabled>Save</button>
+                <button id="saveAllBtn">Save All</button>
+                <button id="reloadBtn">Reload</button>
+                <button id="resetBtn" disabled>Reset</button>
+              </div>
+
+              <div class="status-panel">
+                <div class="status-grid">
+                  <div>
+                    <span class="status-label">Saved Min</span>
+                    <strong id="savedMin">--</strong>
+                  </div>
+                  <div>
+                    <span class="status-label">Saved Center</span>
+                    <strong id="savedCenter">--</strong>
+                  </div>
+                  <div>
+                    <span class="status-label">Saved Max</span>
+                    <strong id="savedMax">--</strong>
+                  </div>
+                  <div>
+                    <span class="status-label">Invert</span>
+                    <strong id="savedInvert">--</strong>
+                  </div>
+                </div>
+                <p id="statusMessage" class="status-message">Waiting for servo data...</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="poses">
+          <div class="card placeholder-card">
+            <h2>Pose Designer</h2>
+            <p>Placeholder for future pose editing and storage.</p>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="animations">
+          <div class="card placeholder-card">
+            <h2>Animation Recorder</h2>
+            <p>Placeholder for future animation recording and playback.</p>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="system">
+          <div class="card placeholder-card">
+            <h2>System Settings</h2>
+            <p>Placeholder for diagnostics, WiFi setup, and board settings.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
